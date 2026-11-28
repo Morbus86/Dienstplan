@@ -14,9 +14,9 @@
 :root{
   --ink:#16202B; --paper:#EEF2F4; --surface:#FFFFFF; --line:#D7E0E5;
   --muted:#5D7482; --accent:#0E6E6B; --accent-ink:#FFFFFF; --warn:#B45309;
-  --danger:#9F1239;
-  --c-banane:#F6BF26; --c-basilikum:#0B8043; --c-mandarine:#F4511E;
-  --c-salbei:#33B679; --c-pfau:#039BE5; --c-offen:#94A3B8;
+  --danger:#9F1239; --add:#0B6B3A;
+  --c-banane:#F6BF26; --c-basilikum:#0B8043; --c-pfau:#039BE5;
+  --c-flamingo:#E67C73; --c-offen:#94A3B8;
   --r:10px;
 }
 *{box-sizing:border-box}
@@ -24,80 +24,56 @@ html,body{margin:0;padding:0}
 body{
   background:var(--paper); color:var(--ink);
   font-family:'Spline Sans',system-ui,sans-serif; font-size:16px; line-height:1.5;
-  padding-bottom:110px;
-  -webkit-text-size-adjust:100%;
+  padding-bottom:116px; -webkit-text-size-adjust:100%;
 }
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 0}
 
-/* ---------- Kopf ---------- */
 .masthead{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
-.eyebrow{
-  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 2px
-}
-h1{
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:38px;
-  line-height:1.02;letter-spacing:-.01em;margin:0
-}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:38px;
+  line-height:1.02;letter-spacing:-.01em;margin:0}
 .masthead .sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+.ver{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.65}
 
-/* ---------- Bausteine ---------- */
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-  padding:16px;margin-bottom:16px
-}
-.card > h2{
-  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  margin:0 0 12px
-}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin-bottom:16px}
+.card > h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:0 0 4px}
-input[type=text],input[type=password],input[type=date],select{
+input[type=text],input[type=password],input[type=date],input[type=number],select{
   width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;
-  background:#fff;color:var(--ink);font-family:inherit;font-size:15px
-}
+  background:#fff;color:var(--ink);font-family:inherit;font-size:15px}
 input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{
-  outline:2px solid var(--accent);outline-offset:2px
-}
+  outline:2px solid var(--accent);outline-offset:2px}
 .field{margin-bottom:12px}
 .field:last-child{margin-bottom:0}
+.field3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 
-button{
-  font-family:'Spline Sans',sans-serif;font-size:15px;font-weight:600;
-  border-radius:8px;border:1px solid transparent;padding:11px 16px;cursor:pointer
-}
+button{font-family:'Spline Sans',sans-serif;font-size:15px;font-weight:600;
+  border-radius:8px;border:1px solid transparent;padding:11px 16px;cursor:pointer}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-primary:disabled{background:#9FB6BC;cursor:not-allowed}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 
-details.conn{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px}
-details.conn > summary{
-  padding:14px 16px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;
-  font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)
-}
-details.conn .inner{padding:0 16px 16px}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px}
+details.fold > summary{padding:14px 16px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;
+  font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+details.fold .inner{padding:0 16px 16px}
 
-/* ---------- Datei ---------- */
-.drop{
-  border:2px dashed var(--line);border-radius:var(--r);padding:26px 16px;text-align:center;
-  background:#FAFCFC;cursor:pointer;transition:border-color .15s,background .15s
-}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px 16px;text-align:center;
+  background:#FAFCFC;cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--accent);background:#F2F8F8}
 .drop .big{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:600}
 .drop .small{font-size:13px;color:var(--muted);margin-top:4px}
-.filename{
-  font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:10px;
-  color:var(--ink);word-break:break-all
-}
+.filename{font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:10px;
+  color:var(--ink);word-break:break-all}
 
-/* ---------- Dienstliste ---------- */
 .rows{display:flex;flex-direction:column;gap:8px}
-.row{
-  display:grid;grid-template-columns:6px 1fr auto;gap:10px;align-items:center;
+.row{display:grid;grid-template-columns:6px 1fr auto;gap:10px;align-items:center;
   border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;
-  animation:in .18s ease-out both
-}
+  animation:in .18s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 .bar{align-self:stretch;background:var(--c-offen)}
 .row .mid{padding:8px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -108,34 +84,56 @@ details.conn .inner{padding:0 16px 16px}
 .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta .flag{color:var(--warn);font-weight:600}
-.del{
-  background:none;border:none;color:var(--muted);font-size:20px;line-height:1;
-  padding:0 12px 0 0;cursor:pointer
-}
+.meta .so{color:var(--danger);font-weight:600}
+.del{background:none;border:none;color:var(--muted);font-size:20px;line-height:1;
+  padding:0 12px 0 0;cursor:pointer}
 .del:hover{color:var(--danger)}
 
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;
-  font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff
-}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;
+  font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
 .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
 
 .empty{color:var(--muted);font-size:14px;text-align:center;padding:18px 0}
 
-/* ---------- Status ---------- */
+/* Monatsbilanz */
+.bilanz{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;background:#FAFCFC}
+.bilanz:last-child{margin-bottom:0}
+.bilanz h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;
+  margin:0 0 8px;letter-spacing:-.01em}
+.satz{font-size:15px;margin:0 0 10px}
+.satz b{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px}
+.aufschl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:8px}
+.aufschl div{display:flex;justify-content:space-between;gap:12px;padding:1px 0}
+.hinweis{font-size:12px;color:var(--warn);margin:8px 0 0}
+
+/* Abgleich */
+.diffgrp{margin-bottom:14px}
+.diffgrp:last-child{margin-bottom:0}
+.diffhead{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;
+  letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+.diffhead.add{color:var(--add)}
+.diffhead.rm{color:var(--danger)}
+.diffline{font-family:'JetBrains Mono',monospace;font-size:13px;padding:5px 10px;
+  border-radius:6px;margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.diffline.add{background:#EAF6EE;color:#14532D}
+.diffline.rm{background:#FDECEC;color:#7F1D1D;text-decoration:line-through;
+  text-decoration-thickness:1px}
+.sign{font-weight:600;flex:0 0 auto}
+.same{font-size:13px;color:var(--muted)}
+.range{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:10px}
+
 .status{border-radius:8px;padding:11px 13px;font-size:14px;margin-top:12px;display:none}
 .status.show{display:block}
 .status.info{background:#EAF3F3;color:#0B4F4D;border:1px solid #BBD9D8}
 .status.good{background:#E9F5EC;color:#14532D;border:1px solid #BEE0C7}
 .status.bad{background:#FDECEC;color:#7F1D1D;border:1px solid #F3C7C7}
+.status.warn{background:#FEF3E2;color:#7C4A08;border:1px solid #F0D9B0}
 
-/* ---------- Aktionsleiste ---------- */
-.actionbar{
-  position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);
+.actionbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);
   border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-  backdrop-filter:blur(6px)
-}
+  backdrop-filter:blur(6px)}
 .actionbar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .actionbar .count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);white-space:nowrap}
 .actionbar button{flex:1}
@@ -153,10 +151,10 @@ details.conn .inner{padding:0 16px 16px}
   <header class="masthead">
     <p class="eyebrow">BaBella Intensivpflege</p>
     <h1>Dienstplan&nbsp;→&nbsp;Kalender</h1>
-    <p class="sub">Plan hochladen, prüfen, in Fam.Berg eintragen.</p>
+    <p class="sub">Plan hochladen, prüfen, Fam.Berg abgleichen. <span class="ver">App v4</span></p>
   </header>
 
-  <details class="conn" id="conn">
+  <details class="fold" id="conn">
     <summary>Verbindung</summary>
     <div class="inner">
       <div class="field">
@@ -174,6 +172,29 @@ details.conn .inner{padding:0 16px 16px}
     </div>
   </details>
 
+  <details class="fold" id="rates">
+    <summary>Abrechnung</summary>
+    <div class="inner">
+      <div class="field3">
+        <div>
+          <label for="lohn">Lohn €/Std</label>
+          <input type="number" id="lohn" step="0.01" min="0" inputmode="decimal">
+        </div>
+        <div>
+          <label for="km">Strecke km</label>
+          <input type="number" id="km" step="0.1" min="0" inputmode="decimal">
+        </div>
+        <div>
+          <label for="satz">€/km</label>
+          <input type="number" id="satz" step="0.01" min="0" inputmode="decimal">
+        </div>
+      </div>
+      <p class="aufschl" style="border:0;padding-top:8px;margin:8px 0 0">
+        Strecke = einfache Entfernung. Fahrgeld rechnet Hin- und Rückweg.
+      </p>
+    </div>
+  </details>
+
   <section class="card">
     <h2>Plan auslesen</h2>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Datei auswählen">
@@ -188,6 +209,11 @@ details.conn .inner{padding:0 16px 16px}
     <div class="status" id="parseStatus" role="status" aria-live="polite"></div>
   </section>
 
+  <section class="card" id="bilanzCard" style="display:none">
+    <h2>Was der Plan bringt</h2>
+    <div id="bilanzBody"></div>
+  </section>
+
   <section class="card">
     <h2>Erkannte Dienste</h2>
     <div class="chips" id="chips"></div>
@@ -198,57 +224,246 @@ details.conn .inner{padding:0 16px 16px}
     </div>
   </section>
 
+  <section class="card" id="diffCard" style="display:none">
+    <h2>Abgleich mit dem Kalender</h2>
+    <div class="range" id="diffRange"></div>
+    <div id="diffBody"></div>
+  </section>
+
   <div class="status" id="writeStatus" role="status" aria-live="polite"></div>
 </div>
 
 <div class="actionbar">
   <div class="inner">
     <span class="count" id="count">0 Dienste</span>
-    <button class="btn-primary" id="btnWrite" disabled>In Kalender eintragen</button>
+    <button class="btn-primary" id="btnMain" disabled>Abgleich prüfen</button>
   </div>
 </div>
 
 <script>
 'use strict';
 
-const COLORS = {
-  '2':'var(--c-salbei)', '5':'var(--c-banane)', '6':'var(--c-mandarine)',
-  '7':'var(--c-pfau)', '10':'var(--c-basilikum)'
-};
+const COLORS = { '5':'var(--c-banane)', '10':'var(--c-basilikum)',
+                 '7':'var(--c-pfau)', '4':'var(--c-flamingo)' };
 const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MONATE = ['Januar','Februar','März','April','Mai','Juni',
+                'Juli','August','September','Oktober','November','Dezember'];
+const STD = { lohn:23.08, km:15, satz:0.30 };
 
-const state = { url:'', pass:'', mapping:null, items:[], file:null };
+const state = { url:'', pass:'', mapping:null, items:[], file:null,
+                diff:null, lohn:STD.lohn, km:STD.km, satz:STD.satz };
 
 const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Zahlen ---------- */
+function p2(n){ return String(n).padStart(2,'0'); }
+function eur(n){ return n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €'; }
+function std(n){ return n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' Std'; }
+
+/* ---------- Feiertage Baden-Württemberg ---------- */
+function dkey(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+
+function ostersonntag(y){
+  const a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4,
+        f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3),
+        h=(19*a+b-d-g+15)%30, i=Math.floor(c/4), k=c%4,
+        l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451),
+        mo=Math.floor((h+l-7*m+114)/31), da=((h+l-7*m+114)%31)+1;
+  return new Date(y, mo-1, da);
+}
+function feiertageBW(y){
+  const o = ostersonntag(y);
+  function rel(t){ return dkey(new Date(o.getFullYear(), o.getMonth(), o.getDate()+t)); }
+  const s = {};
+  s[y+'-01-01']='Neujahr';            s[y+'-01-06']='Heilige Drei Könige';
+  s[rel(-2)]='Karfreitag';            s[rel(1)]='Ostermontag';
+  s[y+'-05-01']='Tag der Arbeit';     s[rel(39)]='Christi Himmelfahrt';
+  s[rel(50)]='Pfingstmontag';         s[rel(60)]='Fronleichnam';
+  s[y+'-10-03']='Tag der Dt. Einheit';s[y+'-11-01']='Allerheiligen';
+  s[y+'-12-25']='1. Weihnachtstag';   s[y+'-12-26']='2. Weihnachtstag';
+  return s;
+}
+const ftCache = {};
+function feiertagName(datum){
+  const y = Number(datum.slice(0,4));
+  if(!y) return null;
+  if(!ftCache[y]) ftCache[y] = feiertageBW(y);
+  return ftCache[y][datum] || null;
+}
+function istSonntag(datum){
+  const d = new Date(datum + 'T00:00:00');
+  return !isNaN(d) && d.getDay() === 0;
+}
+
+/* ---------- Bewertung ----------
+   BaBella ordnet jede Stunde GENAU EINEM Topf zu. Prioritaet: FT > So > Nacht > Tag.
+   Faellt ein Dienst auf Sonntag oder Feiertag, wandern ALLE bezahlten Stunden dorthin. */
+function bewerte(items, mapping, cfg){
+  if(!mapping) return [];
+  const monate = {};
+
+  items.forEach(function(it){
+    const m = mapping[it.code];
+    if(!m || !it.date || !m.pay) return;
+
+    const mk = it.date.slice(0,7);
+    if(!monate[mk]) monate[mk] = { monat:mk, dienste:0, stunden:0,
+      tag:0, n25:0, n40:0, so:0, ft:0, ungeprueft:false };
+    const a = monate[mk];
+
+    const pay = m.pay;
+    const bloecke = [pay];
+    if(pay.extra) bloecke.push(pay.extra);
+
+    let brutto = 0;
+    bloecke.forEach(function(b){ brutto += b.brutto; });
+
+    a.dienste++;
+    a.stunden += brutto;
+    if(pay.verified === false) a.ungeprueft = true;
+
+    if(feiertagName(it.date))     a.ft += brutto;
+    else if(istSonntag(it.date))  a.so += brutto;
+    else bloecke.forEach(function(b){
+      a.tag += b.tag; a.n25 += b.n25; a.n40 += b.n40;
+    });
+  });
+
+  return Object.keys(monate).sort().map(function(k){
+    const a = monate[k];
+    a.zuschlag = cfg.lohn * (a.n25*0.25 + a.n40*0.40 + a.so*0.50 + a.ft*1.00);
+    a.fahrgeld = a.dienste * 2 * cfg.km * cfg.satz;
+    return a;
+  });
+}
+
+function monatsName(mk){
+  const t = mk.split('-');
+  return MONATE[Number(t[1])-1] + ' ' + t[0];
+}
+
+function zeigeBilanz(){
+  const body = $('bilanzBody');
+  body.innerHTML = '';
+  const liste = bewerte(state.items, state.mapping,
+                        {lohn:state.lohn, km:state.km, satz:state.satz});
+
+  if(!liste.length){ $('bilanzCard').style.display = 'none'; return; }
+  $('bilanzCard').style.display = 'block';
+
+  liste.forEach(function(a){
+    const box = document.createElement('div');
+    box.className = 'bilanz';
+
+    const h = document.createElement('h3');
+    h.textContent = monatsName(a.monat);
+    box.appendChild(h);
+
+    const s = document.createElement('p');
+    s.className = 'satz';
+    s.innerHTML = 'Die ' + a.dienste + ' Dienste bringen dir <b>' + std(a.stunden) +
+      '</b> Arbeitszeit, <b>' + eur(a.zuschlag) + '</b> an Zuschlägen und <b>' +
+      eur(a.fahrgeld) + '</b> Fahrgeld.';
+    box.appendChild(s);
+
+    const d = document.createElement('div');
+    d.className = 'aufschl';
+    function zeile(label, stunden, prozent){
+      if(!stunden) return;
+      const e = document.createElement('div');
+      const betrag = state.lohn * stunden * prozent;
+      e.innerHTML = '<span>' + label + '</span><span>' + std(stunden) +
+        (prozent ? ' · ' + eur(betrag) : '') + '</span>';
+      d.appendChild(e);
+    }
+    zeile('Tag 0 %',       a.tag, 0);
+    zeile('Nacht 25 %',    a.n25, 0.25);
+    zeile('Nacht 40 %',    a.n40, 0.40);
+    zeile('Sonntag 50 %',  a.so,  0.50);
+    zeile('Feiertag 100 %',a.ft,  1.00);
+    const f = document.createElement('div');
+    f.innerHTML = '<span>Fahrgeld ' + a.dienste + ' × ' + (2*state.km) + ' km</span><span>' +
+                  eur(a.fahrgeld) + '</span>';
+    d.appendChild(f);
+    box.appendChild(d);
+
+    if(a.ungeprueft){
+      const w = document.createElement('p');
+      w.className = 'hinweis';
+      w.textContent = '⚠ Enthält Nachtdienste. Deren Aufteilung ist hergeleitet, nicht an einer Abrechnung geprüft.';
+      box.appendChild(w);
+    }
+    body.appendChild(box);
+  });
+
+  const n = document.createElement('p');
+  n.className = 'aufschl';
+  n.style.borderTop = '0';
+  n.style.marginTop = '4px';
+  n.textContent = 'Schätzung auf Basis des Plans, kein Ersatz für den Stundennachweis. ' +
+                  'Zuschläge nach §3b sind steuerfrei, der Grundlohn ist nicht enthalten.';
+  body.appendChild(n);
+}
 
 /* ---------- Speicher ---------- */
 function loadCfg(){
   try{
     const c = JSON.parse(localStorage.getItem('dienstplan.cfg') || '{}');
-    state.url = c.url || ''; state.pass = c.pass || '';
-    $('url').value = state.url; $('pass').value = state.pass;
+    state.url  = c.url || '';   state.pass = c.pass || '';
+    state.lohn = (c.lohn != null) ? c.lohn : STD.lohn;
+    state.km   = (c.km   != null) ? c.km   : STD.km;
+    state.satz = (c.satz != null) ? c.satz : STD.satz;
   }catch(e){}
+  $('url').value = state.url;   $('pass').value = state.pass;
+  $('lohn').value = state.lohn; $('km').value = state.km; $('satz').value = state.satz;
   if(!state.url || !state.pass) $('conn').open = true;
 }
 function saveCfg(){
-  localStorage.setItem('dienstplan.cfg', JSON.stringify({url:state.url, pass:state.pass}));
+  localStorage.setItem('dienstplan.cfg', JSON.stringify({
+    url:state.url, pass:state.pass, lohn:state.lohn, km:state.km, satz:state.satz
+  }));
 }
 
+['lohn','km','satz'].forEach(function(f){
+  $(f).addEventListener('change', function(){
+    const v = parseFloat($(f).value.replace(',', '.'));
+    if(isNaN(v) || v < 0){ $(f).value = state[f]; return; }
+    state[f] = v;
+    saveCfg();
+    zeigeBilanz();
+  });
+});
+
 /* ---------- Backend ---------- */
-async function api(action, extra){
+async function api(action, extra, versuch){
+  versuch = versuch || 1;
   if(!state.url || !state.pass) throw new Error('Backend-Adresse und Passwort fehlen.');
   const body = Object.assign({action:action, pass:state.pass}, extra || {});
-  // text/plain vermeidet die CORS-Vorabanfrage, die Apps Script nicht beantworten kann
-  const res = await fetch(state.url, {
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body: JSON.stringify(body),
-    redirect:'follow'
-  });
+
+  let res;
+  try{
+    // text/plain vermeidet die CORS-Vorabanfrage, die Apps Script nicht beantworten kann
+    res = await fetch(state.url, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(body),
+      redirect:'follow'
+    });
+  }catch(netErr){
+    if(versuch < 2){ await sleep(1500); return api(action, extra, versuch + 1); }
+    throw new Error('Keine Verbindung zum Backend. Adresse prüfen und Bereitstellung auf "Jeder" setzen.');
+  }
+
   const txt = await res.text();
   let data;
-  try{ data = JSON.parse(txt); }
-  catch(e){ throw new Error('Unerwartete Antwort vom Backend. Ist die Adresse richtig und die Bereitstellung auf „Jeder" gesetzt?'); }
+  try{
+    data = JSON.parse(txt);
+  }catch(e){
+    if(versuch < 2){ await sleep(1500); return api(action, extra, versuch + 1); }
+    throw new Error('Backend antwortete kein JSON (HTTP ' + res.status + '): ' +
+                    txt.replace(/\s+/g,' ').slice(0,120));
+  }
   if(!data.ok) throw new Error(data.error || 'Unbekannter Fehler.');
   return data;
 }
@@ -277,7 +492,8 @@ $('btnSave').addEventListener('click', async () => {
   try{
     const d = await api('ping');
     state.mapping = d.mapping;
-    say('connStatus','good','Verbunden. Kalender: ' + d.kalender);
+    say('connStatus','good','Verbunden. Kalender: ' + d.kalender +
+        (d.version ? ' · Backend ' + d.version : ''));
     $('btnParse').disabled = !state.file;
     render();
   }catch(err){
@@ -329,14 +545,25 @@ $('btnParse').addEventListener('click', async () => {
   if(!state.file) return;
   busy('btnParse', true, 'Lese Plan …');
   say('parseStatus','info','Der Plan wird gelesen. Das dauert einen Moment.');
+  resetDiff();
   try{
     const b64 = await toBase64(state.file);
     const d = await api('parse', {fileB64:b64, mediaType:state.file.type || 'application/octet-stream'});
     state.mapping = d.mapping;
     state.items = d.list.map(x => ({date:x.date, code:x.code}));
     render();
-    if(state.items.length) say('parseStatus','good', state.items.length + ' Dienste erkannt. Bitte prüfen.');
-    else say('parseStatus','bad','Keine Dienste erkannt. Ist es der richtige Plan?');
+
+    const ign = d.ignoriert || {};
+    const ignKeys = Object.keys(ign);
+    if(!state.items.length){
+      say('parseStatus','bad','Keine Dienste erkannt. Ist es der richtige Plan?');
+    }else if(ignKeys.length){
+      const txt = ignKeys.map(k => ign[k] + '× ' + k).join(', ');
+      say('parseStatus','warn', state.items.length + ' Dienste erkannt. Übersprungen: ' + txt +
+          ' (nicht mehr im Mapping).');
+    }else{
+      say('parseStatus','good', state.items.length + ' Dienste erkannt. Bitte prüfen.');
+    }
   }catch(err){
     say('parseStatus','bad', err.message);
   }finally{ busy('btnParse', false); }
@@ -344,10 +571,18 @@ $('btnParse').addEventListener('click', async () => {
 
 /* ---------- Liste ---------- */
 function fmtTime(m){
-  const p = n => String(n).padStart(2,'0');
-  return p(m.sh)+':'+p(m.sm)+'–'+p(m.eh)+':'+p(m.em)+(m.plusDay?' (+1)':'');
+  return p2(m.sh)+':'+p2(m.sm)+'–'+p2(m.eh)+':'+p2(m.em)+(m.plusDay?' (+1)':'');
 }
 function codes(){ return state.mapping ? Object.keys(state.mapping) : []; }
+
+function resetDiff(){
+  state.diff = null;
+  $('diffCard').style.display = 'none';
+  hide('writeStatus');
+  const b = $('btnMain');
+  b.textContent = 'Abgleich prüfen';
+  b.dataset.mode = 'diff';
+}
 
 function render(){
   const rows = $('rows');
@@ -356,16 +591,15 @@ function render(){
 
   $('empty').style.display = list.length ? 'none' : 'block';
   $('count').textContent = list.length + (list.length === 1 ? ' Dienst' : ' Dienste');
-  $('btnWrite').disabled = !list.length || !state.mapping;
+  $('btnMain').disabled = !list.length || !state.mapping;
   $('btnAdd').disabled = !state.mapping;
 
-  // Zusammenfassung
   const chips = $('chips');
   chips.innerHTML = '';
   const tally = {};
   list.forEach(i => { tally[i.code] = (tally[i.code]||0) + 1; });
   Object.keys(tally).sort().forEach(c => {
-    const m = state.mapping[c] || {};
+    const m = (state.mapping && state.mapping[c]) || {};
     const el = document.createElement('span');
     el.className = 'chip';
     el.innerHTML = '<span class="dot" style="background:' +
@@ -391,7 +625,9 @@ function render(){
 
     const dateIn = document.createElement('input');
     dateIn.type = 'date'; dateIn.value = item.date;
-    dateIn.addEventListener('change', () => { item.date = dateIn.value; render(); });
+    dateIn.addEventListener('change', () => {
+      item.date = dateIn.value; resetDiff(); render();
+    });
     ctl.appendChild(dateIn);
 
     const sel = document.createElement('select');
@@ -401,7 +637,9 @@ function render(){
       if(c === item.code) o.selected = true;
       sel.appendChild(o);
     });
-    sel.addEventListener('change', () => { item.code = sel.value; render(); });
+    sel.addEventListener('change', () => {
+      item.code = sel.value; resetDiff(); render();
+    });
     ctl.appendChild(sel);
     mid.appendChild(ctl);
 
@@ -410,7 +648,11 @@ function render(){
     if(m){
       const d = item.date ? new Date(item.date + 'T00:00:00') : null;
       const wd = d && !isNaN(d) ? WD[d.getDay()] + ' · ' : '';
-      meta.innerHTML = wd + m.summary + ' · ' + fmtTime(m) +
+      const ft = item.date ? feiertagName(item.date) : null;
+      let zusatz = '';
+      if(ft) zusatz = ' <span class="so">· ' + ft + '</span>';
+      else if(item.date && istSonntag(item.date)) zusatz = ' <span class="so">· Sonntag</span>';
+      meta.innerHTML = wd + m.summary + ' · ' + fmtTime(m) + zusatz +
         (m.colorId ? '' : ' <span class="flag">⚠ Farbe offen</span>');
     }
     mid.appendChild(meta);
@@ -420,45 +662,120 @@ function render(){
     del.className = 'del'; del.type = 'button';
     del.setAttribute('aria-label','Dienst entfernen');
     del.textContent = '×';
-    del.addEventListener('click', () => { state.items.splice(idx,1); render(); });
+    del.addEventListener('click', () => { state.items.splice(idx,1); resetDiff(); render(); });
     row.appendChild(del);
 
     rows.appendChild(row);
   });
+
+  zeigeBilanz();
 }
 
 $('btnAdd').addEventListener('click', () => {
   const last = state.items[state.items.length - 1];
   let d = last ? last.date : new Date().toISOString().slice(0,10);
   state.items.push({date:d, code:codes()[0] || 'F8'});
+  resetDiff();
   render();
 });
 
-/* ---------- Eintragen ---------- */
-$('btnWrite').addEventListener('click', async () => {
-  const bad = state.items.filter(i => !i.date);
-  if(bad.length){ say('writeStatus','bad','Bei ' + bad.length + ' Einträgen fehlt das Datum.'); return; }
+/* ---------- Abgleich anzeigen ---------- */
+function wdOf(datum){
+  const d = new Date(datum + 'T00:00:00');
+  return isNaN(d) ? '' : WD[d.getDay()];
+}
 
-  busy('btnWrite', true, 'Trage ein …');
-  say('writeStatus','info','Die Dienste werden eingetragen.');
+function zeigeDiff(d){
+  state.diff = d;
+  $('diffRange').textContent = 'Zeitraum ' + d.bereich;
+
+  const body = $('diffBody');
+  body.innerHTML = '';
+
+  function gruppe(titel, eintraege, klasse, zeichen){
+    if(!eintraege.length) return;
+    const g = document.createElement('div');
+    g.className = 'diffgrp';
+    const h = document.createElement('p');
+    h.className = 'diffhead ' + klasse;
+    h.textContent = titel + ' (' + eintraege.length + ')';
+    g.appendChild(h);
+    eintraege.forEach(e => {
+      const l = document.createElement('div');
+      l.className = 'diffline ' + klasse;
+      l.innerHTML = '<span class="sign">' + zeichen + '</span><span>' +
+        e.datum + ' ' + wdOf(e.datum) + ' · ' + e.titel + ' · ' + e.zeit + '</span>';
+      g.appendChild(l);
+    });
+    body.appendChild(g);
+  }
+
+  gruppe('Neu eintragen', d.neu, 'add', '+');
+  gruppe('Wird gelöscht', d.entfaellt, 'rm', '−');
+
+  const s = document.createElement('p');
+  s.className = 'same';
+  s.textContent = 'Unverändert: ' + d.unveraendert;
+  body.appendChild(s);
+
+  $('diffCard').style.display = 'block';
+
+  const b = $('btnMain');
+  if(!d.neu.length && !d.entfaellt.length){
+    say('writeStatus','good','Der Kalender ist bereits aktuell. Nichts zu tun.');
+    b.textContent = 'Abgleich prüfen';
+    b.dataset.mode = 'diff';
+  }else{
+    b.textContent = 'Kalender abgleichen';
+    b.dataset.mode = 'sync';
+    $('diffCard').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+}
+
+/* ---------- Hauptknopf ---------- */
+$('btnMain').addEventListener('click', async () => {
+  const leer = state.items.filter(i => !i.date);
+  if(leer.length){ say('writeStatus','bad','Bei ' + leer.length + ' Einträgen fehlt das Datum.'); return; }
+
+  const modus = $('btnMain').dataset.mode || 'diff';
+
+  if(modus === 'diff'){
+    busy('btnMain', true, 'Vergleiche …');
+    hide('writeStatus');
+    try{
+      const d = await api('diff', {items: state.items});
+      zeigeDiff(d);
+    }catch(err){
+      say('writeStatus','bad', err.message);
+    }finally{ busy('btnMain', false); }
+    return;
+  }
+
+  busy('btnMain', true, 'Gleiche ab …');
+  say('writeStatus','info','Der Kalender wird abgeglichen.');
   try{
-    const d = await api('write', {items: state.items});
-    let msg = d.created + ' eingetragen';
-    if(d.skipped) msg += ', ' + d.skipped + ' waren schon vorhanden';
-    if(d.errors)  msg += ', ' + d.errors + ' fehlgeschlagen';
+    const d = await api('sync', {items: state.items});
+    let msg = d.created + ' eingetragen, ' + d.deleted + ' gelöscht, ' + d.unchanged + ' unverändert';
+    if(d.errors) msg += ', ' + d.errors + ' fehlgeschlagen';
     say('writeStatus', d.errors ? 'bad' : 'good', msg + '.');
+    $('diffCard').style.display = 'none';
+    const b = $('btnMain');
+    b.textContent = 'Abgleich prüfen';
+    b.dataset.mode = 'diff';
   }catch(err){
     say('writeStatus','bad', err.message);
-  }finally{ busy('btnWrite', false); }
+  }finally{ busy('btnMain', false); }
 });
 
 /* ---------- Start ---------- */
 loadCfg();
+resetDiff();
 render();
 if(state.url && state.pass){
   api('ping').then(d => {
     state.mapping = d.mapping;
-    say('connStatus','good','Verbunden. Kalender: ' + d.kalender);
+    say('connStatus','good','Verbunden. Kalender: ' + d.kalender +
+        (d.version ? ' · Backend ' + d.version : ''));
     render();
   }).catch(err => {
     $('conn').open = true;
